@@ -1,0 +1,21 @@
+
+{
+  "manifest_version": 3,
+  "name": "TG Finder (Auto Filter)",
+  "version": "0.6.5",
+  "description": "One-click: capture N Telegram messages, run AI filter with semantic rules, then show results with Locate.",
+  "permissions": ["storage", "activeTab", "scripting", "tabs"],
+  "host_permissions": [
+    "*://web.telegram.org/*",
+    "http://localhost:11434/*",
+    "https://api.groq.com/*",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "action": { "default_title": "TG Finder", "default_popup": "popup.html" },
+  "options_ui": { "page": "options.html", "open_in_tab": true },
+  "content_scripts": [{
+    "matches": ["*://web.telegram.org/*"],
+    "js": ["content.js"],
+    "run_at": "document_idle"
+  }]
+}
